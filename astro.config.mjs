@@ -9,7 +9,7 @@ import cloudflare from "@astrojs/cloudflare";
 import starlight from "@astrojs/starlight";
 
 export default defineConfig({
-	site: process.env.DEPLOY_URL || "https://github.com/ArcMinecraft/ArcLauncher",
+	site: process.env.DEPLOY_URL || "https://github.com/Arc-Launcher/ArcLauncher",
 	output: "static",
 	adapter: cloudflare(),
 
@@ -18,7 +18,7 @@ export default defineConfig({
 	},
 
 	redirects: {
-		"/github": "https://github.com/ArcMinecraft/ArcLauncher",
+		"/github": "https://github.com/Arc-Launcher/ArcLauncher",
 	},
 
 	integrations: [

@@ -31,14 +31,14 @@ export const DOWNLOADS = {
 			downloads: [
 				{
 					title: "Installer (.exe) — Recommended",
-					href: `https://github.com/ArcMinecraft/ArcLauncher/releases/download/${VERSION}/ArcLauncher-Windows-Setup-${VERSION}.exe`,
+					href: `https://github.com/Arc-Launcher/ArcLauncher/releases/download/${VERSION}/ArcLauncher-Windows-Setup-${VERSION}.exe`,
 					type: "primary" as const,
 					icon: "simple-icons:windows",
 					secondaryIcon: "lucide:download",
 				},
 				{
 					title: "Portable (.zip)",
-					href: `https://github.com/ArcMinecraft/ArcLauncher/releases/download/${VERSION}/ArcLauncher-Windows-Portable-${VERSION}.zip`,
+					href: `https://github.com/Arc-Launcher/ArcLauncher/releases/download/${VERSION}/ArcLauncher-Windows-Portable-${VERSION}.zip`,
 					type: "secondary" as const,
 					icon: "simple-icons:windows",
 					secondaryIcon: "lucide:download",
