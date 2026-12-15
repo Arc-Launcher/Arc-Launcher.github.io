@@ -9,7 +9,7 @@ import cloudflare from "@astrojs/cloudflare";
 import starlight from "@astrojs/starlight";
 
 export default defineConfig({
-	site: process.env.DEPLOY_URL || "https://prismlauncher.org",
+	site: process.env.DEPLOY_URL || "https://github.com/ArcMinecraft/ArcLauncher",
 	output: "static",
 	adapter: cloudflare(),
 
@@ -18,18 +18,12 @@ export default defineConfig({
 	},
 
 	redirects: {
-		"/discord": "https://discord.gg/ArX2nafFz2",
-		"/github": "https://github.com/PrismLauncher/PrismLauncher",
-		"/mastodon": "https://floss.social/@PrismLauncher",
-		"/matrix": "https://matrix.to/#/#prismlauncher:matrix.org",
-		"/reddit": "https://www.reddit.com/r/PrismLauncher/",
-		"/twitter": "https://twitter.com/PrismLauncher",
-		"/bluesky": "https://bsky.app/profile/prismlauncher.org",
+		"/github": "https://github.com/ArcMinecraft/ArcLauncher",
 	},
 
 	integrations: [
 		starlight({
-			title: "Prism Launcher Wiki",
+			title: "Arc Launcher",
 
 			customCss: ["./src/styles/starlight.css"],
 

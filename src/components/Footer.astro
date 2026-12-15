@@ -4,12 +4,14 @@ import { Icon } from "astro-icon/components";
 import { SOCIAL_LINKS } from "../data/social";
 ---
 
-<footer class="max-w-none text-center font-medium p-4">
+<footer class="max-w-none text-center font-medium p-6 text-slate-300">
 	<!-- logo -->
-	<Logo class="mb-4" />
+	<div class="flex justify-center mb-4">
+		<Logo />
+	</div>
 
 	<!-- social links -->
-	<div class="flex justify-center items-center gap-4 mb-4">
+	<div class="flex justify-center items-center gap-5 mb-4">
 		{
 			SOCIAL_LINKS.map((social) => (
 				<a
@@ -17,16 +19,20 @@ import { SOCIAL_LINKS } from "../data/social";
 					aria-label={social.label}
 					target="_blank"
 					rel="noopener noreferrer"
+					class="text-slate-300 hover:text-sky-300 transition-colors"
 				>
-					<Icon name={social.icon} size="24" />
+					<Icon name={social.icon} size="22" />
 				</a>
 			))
 		}
 	</div>
 
 	<!-- footer text -->
-	<p class="text-sm mb-2">Not affiliated with Mojang or Microsoft</p>
-	<p class="text-xs">
-		© 2022-{new Date().getFullYear()} Prism Launcher Contributors
+	<p class="text-sm text-slate-400 mb-1.5">
+		Independent fork of Prism Launcher (forked from MultiMC). Not affiliated
+		with Mojang or Microsoft.
+	</p>
+	<p class="text-xs text-slate-500">
+		© {new Date().getFullYear()} Arc Launcher · Licensed under GPL-3.0
 	</p>
 </footer>

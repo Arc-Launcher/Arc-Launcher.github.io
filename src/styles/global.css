@@ -4,91 +4,182 @@
 
 @theme {
 	/* fonts */
-	--font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+	--font-sans: "Inter Variable", Inter, -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
 
-	/* https://prismlauncher.org/wiki/branding */
-	/* colors */
-	--color-prism-primary: hsl(350, 66%, 63%);
-	--color-prism-primary-dark: hsl(350, 66%, 55%);
-	--color-prism-primary-light: hsl(350, 66%, 70%);
+	/* Arc Launcher palette */
+	--color-prism-primary: #38bdf8;
+	--color-prism-primary-dark: #0ea5e9;
+	--color-prism-primary-light: #7dd3fc;
 
-	--color-prism-link: hsl(214, 46%, 52%);
-	--color-prism-link-dark: hsl(214, 46%, 42%);
-	--color-prism-link-light: hsl(214, 46%, 67%);
+	--color-prism-link: #60a5fa;
+	--color-prism-link-dark: #3b82f6;
+	--color-prism-link-light: #93c5fd;
 
-	--color-prism-info: hsl(274, 32%, 42%);
-	--color-prism-info-dark: hsl(274, 32%, 32%);
-	--color-prism-info-light: hsl(274, 32%, 56%);
+	--color-prism-info: #8b5cf6;
+	--color-prism-info-dark: #7c3aed;
+	--color-prism-info-light: #a78bfa;
 
-	--color-prism-success: hsl(145, 27%, 59%);
-	--color-prism-success-dark: hsl(145, 27%, 49%);
-	--color-prism-success-light: hsl(145, 27%, 67%);
+	--color-prism-success: #34d399;
+	--color-prism-success-dark: #10b981;
+	--color-prism-success-light: #6ee7b7;
 
-	--color-prism-warn: hsl(49, 85%, 69%);
-	--color-prism-warn-dark: hsl(49, 85%, 60%);
-	--color-prism-warn-light: hsl(49, 85%, 79%);
+	--color-prism-warn: #fbbf24;
+	--color-prism-warn-dark: #f59e0b;
+	--color-prism-warn-light: #fcd34d;
 
-	--color-prism-danger: hsl(17, 95%, 70%);
-	--color-prism-danger-dark: hsl(17, 95%, 65%);
-	--color-prism-danger-light: hsl(17, 95%, 80%);
+	--color-prism-danger: #f87171;
+	--color-prism-danger-dark: #ef4444;
+	--color-prism-danger-light: #fca5a5;
 
 	/* backgrounds and surfaces */
-	--color-prism-background-dark: #15181c;
-	--color-prism-background-light: #ffffff;
-	--color-prism-accent-dark: #21242b;
-	--color-prism-accent-light: #e0e0e0;
-	--color-prism-accent-light-bright: #d0d0d0;
-	--color-prism-accent-dark-bright: #313540;
+	--color-prism-background-dark: #0b0f1f;
+	--color-prism-background-light: #0b0f1f;
+	--color-prism-accent-dark: #141a33;
+	--color-prism-accent-light: #141a33;
+	--color-prism-accent-light-bright: #1e2749;
+	--color-prism-accent-dark-bright: #1e2749;
 
 	/* text colors */
-	--color-prism-text-dark: #ffffff;
-	--color-prism-text-light: #15191e;
-	--color-prism-code-background: #313540;
+	--color-prism-text-dark: #f1f5f9;
+	--color-prism-text-light: #f1f5f9;
+	--color-prism-code-background: #141a33;
 
-	/* colors from the logo */
-	--color-prism-grass-green: #99cd61;
-	--color-prism-dirt-light-brown: #7a573b;
-	--color-prism-dirt-dark-brown: #4d3f33;
-	--color-prism-rainbow-red: #df6277;
-	--color-prism-rainbow-orange: #fb9168;
-	--color-prism-rainbow-yellow: #f3db6c;
-	--color-prism-rainbow-green: #7ab392;
-	--color-prism-rainbow-blue: #4b7cbc;
-	--color-prism-rainbow-purple: #6f488c;
-	--color-prism-top-white: #ffffff;
-	--color-prism-right-white: #d6d2d2;
-	--color-prism-left-white: #dfdfdf;
+	/* button accent colors */
+	--color-prism-rainbow-red: #2997ff;
+	--color-prism-rainbow-blue: #6366f1;
+	--color-prism-rainbow-purple: #8b5cf6;
 }
 
 /* prose styling for typography */
 @utility prose {
-	--tw-prose-body: var(--color-prism-text-light);
-	--tw-prose-links: var(--color-prism-link);
-	--tw-prose-headings: var(--color-prism-text-light);
-	--tw-prose-bold: var(--color-prism-text-light);
-	--tw-prose-quote-borders: var(--color-prism-text-light);
-	--tw-prose-quotes: var(--color-prism-text-light);
-	--tw-prose-code: var(--color-prism-text-light);
-	--tw-prose-invert-body: var(--color-prism-text-dark);
-	--tw-prose-invert-links: var(--color-prism-link);
-	--tw-prose-invert-headings: var(--color-prism-text-dark);
-	--tw-prose-invert-bold: var(--color-prism-text-dark);
-	--tw-prose-invert-quote-borders: var(--color-prism-text-dark);
-	--tw-prose-invert-quotes: var(--color-prism-text-dark);
-	--tw-prose-invert-code: var(--color-prism-text-dark);
+	--tw-prose-body: #cbd5e1;
+	--tw-prose-links: #60a5fa;
+	--tw-prose-headings: #f8fafc;
+	--tw-prose-bold: #f8fafc;
+	--tw-prose-quote-borders: #38bdf8;
+	--tw-prose-quotes: #e2e8f0;
+	--tw-prose-code: #bae6fd;
+	--tw-prose-invert-body: #cbd5e1;
+	--tw-prose-invert-links: #60a5fa;
+	--tw-prose-invert-headings: #f8fafc;
+	--tw-prose-invert-bold: #f8fafc;
+	--tw-prose-invert-quote-borders: #38bdf8;
+	--tw-prose-invert-quotes: #e2e8f0;
+	--tw-prose-invert-code: #bae6fd;
+}
+
+html {
+	scroll-behavior: smooth;
+	background-color: #040611;
+	color-scheme: dark;
+}
+
+/* ==================== Space-Themed Background ==================== */
+.space-scene {
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+	background: linear-gradient(180deg, #04060f 0%, #080c1a 48%, #04060f 100%);
+}
+
+.space-stars {
+	position: absolute;
+	inset: -120px 0 0 0;
+	background-repeat: repeat;
+}
+
+.space-stars-sm {
+	background-image:
+		radial-gradient(1px 1px at 24px 36px, rgba(255, 255, 255, 0.8), transparent),
+		radial-gradient(1px 1px at 92px 118px, rgba(186, 230, 253, 0.6), transparent),
+		radial-gradient(1px 1px at 168px 54px, rgba(255, 255, 255, 0.7), transparent),
+		radial-gradient(1px 1px at 230px 180px, rgba(196, 181, 253, 0.6), transparent),
+		radial-gradient(1px 1px at 310px 88px, rgba(255, 255, 255, 0.6), transparent),
+		radial-gradient(1.5px 1.5px at 380px 210px, rgba(125, 211, 252, 0.7), transparent);
+	background-size: 420px 260px;
+	opacity: 0.65;
+	animation: starDrift 95s linear infinite, starTwinkle 6s ease-in-out infinite alternate;
+}
+
+.space-stars-md {
+	background-image:
+		radial-gradient(1.8px 1.8px at 60px 90px, rgba(255, 255, 255, 0.9), transparent),
+		radial-gradient(2px 2px at 195px 40px, rgba(147, 197, 253, 0.8), transparent),
+		radial-gradient(1.6px 1.6px at 340px 160px, rgba(221, 214, 254, 0.8), transparent),
+		radial-gradient(2.2px 2.2px at 490px 240px, rgba(255, 255, 255, 0.9), transparent);
+	background-size: 560px 340px;
+	opacity: 0.55;
+	animation: starDrift 140s linear infinite reverse, starTwinkle 9s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes starDrift {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+	to {
+		transform: translate3d(0, 120px, 0);
+	}
+}
+
+@keyframes starTwinkle {
+	0% {
+		opacity: 0.4;
+	}
+	100% {
+		opacity: 0.78;
+	}
+}
+
+/* ==================== Smooth Animations ==================== */
+.arc-fade-in {
+	animation: arcFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.arc-screenshot {
+	transition:
+		transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+		border-color 0.35s ease;
+}
+
+.arc-screenshot:hover {
+	transform: translateY(-3px);
+	border-color: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes arcFadeUp {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.space-stars,
+	.arc-fade-in {
+		animation: none !important;
+	}
+	.arc-screenshot {
+		transition: none !important;
+	}
 }
 
 /* heading classes */
 .heading-1 {
-	@apply text-4xl font-bold;
+	@apply text-4xl font-bold tracking-tight;
 }
 
 .heading-2 {
-	@apply text-2xl font-semibold;
+	@apply text-2xl font-semibold tracking-tight;
 }
 
 .heading-3 {
-	@apply text-xl font-semibold;
+	@apply text-xl font-semibold tracking-tight;
 }
 
 .heading-4 {

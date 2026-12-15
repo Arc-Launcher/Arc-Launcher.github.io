@@ -1,118 +1,80 @@
 ---
 import MainLayout from "../layouts/MainLayout.astro";
 import ProseCard from "../components/ui/ProseCard.astro";
-import PersonCard from "../components/ui/PersonCard.astro";
-import developersData from "../data/developers.json";
-import moderatorsData from "../data/moderators.json";
-import contributorsData from "../data/contributors.json";
-
-const developers = developersData.users as [string, string, string][];
-const moderators = moderatorsData.users as [string, string, string][];
-const contributors = contributorsData.users as [string, string][];
 ---
 
-<MainLayout title="About" description="Some information behind Prism Launcher">
-	<ProseCard>
-		<h1>About</h1>
+<MainLayout
+	title="About"
+	description="Learn more about Arc Launcher — an open-source, sandboxed Minecraft launcher."
+>
+	<ProseCard class="arc-fade-in">
+		<h1>About Arc Launcher</h1>
 
 		<p>
-			Prism Launcher is a custom launcher for Minecraft. It allows the creation
-			and management of multiple installations of the game, each having separate
-			mods, resource packs, settings, and more.
+			Arc Launcher is a streamlined, open-source custom launcher for
+			Minecraft. It lets you create and manage multiple installations of the
+			game, each with its own mods, resource packs, shaders, worlds, and
+			settings — backed by built-in OS-level sandboxing.
 		</p>
 
 		<p>
-			The project was originally forked from MultiMC over
-			packaging/redistribution concerns. Since then, it has been vastly improved
-			and expanded upon with many new features.
+			Built as an independent fork of Prism Launcher (itself forked from
+			MultiMC), Arc focuses on security, simplicity, and a quiet,
+			clutter-free interface with zero startup news banners or intrusive
+			popups.
 		</p>
 
-		<p>
-			We aim to not bring hostility to those looking to fork, redistribute, or
-			repackage, so long as the terms of our licenses are respected. You can
-			view licensing information below.
-		</p>
-
-		<h2>I'm in! Now, tell me more about these features?</h2>
-
-		<p>Prism Launcher offers a wide range of features, including:</p>
+		<h2>Key Highlights</h2>
 
 		<ul>
-			<li>Managing multiple, isolated instances of Minecraft cleanly.</li>
 			<li>
-				Easy one-click installation of mod loaders, such as Forge, Fabric,
-				Quilt, and LiteLoader.
+				<strong>Per-Instance OS-Level Sandboxing:</strong> Isolate Minecraft
+				instances on Windows using Restricted Tokens, per-instance folder
+				ACLs, separate AppData/Home/Temp directories, and optional outbound
+				network blocking — all without administrator rights.
 			</li>
 			<li>
-				Managing your worlds, resource packs, and shader packs with just a few
-				clicks.
+				<strong>Improved UI:</strong> A refined, distraction-free workspace
+				with collapsible instance groups, a live sidebar preview, and
+				integrated account management.
 			</li>
 			<li>
-				Install modpacks from many popular sources, including CurseForge,
-				Modrinth, Technic, FTB, and FTB Legacy.
+				<strong>Every Major Mod Loader:</strong> One-click installation for
+				Fabric, Forge, NeoForge, Quilt, and LiteLoader.
 			</li>
 			<li>
-				Install individual mods from CurseForge and Modrinth, automatically
-				matching your loader and game version.
+				<strong>Direct Mod &amp; Modpack Downloads:</strong> Install from
+				Modrinth, CurseForge, FTB, ATLauncher, and Technic.
 			</li>
 			<li>
-				Easily kill the Minecraft instance in the event of a crash or freeze.
+				<strong>Native Performance:</strong> Written in C++17 with Qt 6 for
+				low memory usage and fast startup.
 			</li>
 			<li>
-				Access your game logs or upload your logs to <a href="https://mclo.gs"
-					>mclo.gs</a
-				> easily.
+				<strong>No-Admin Install or Portable Mode:</strong> Installs cleanly
+				per-user on Windows or runs from a self-contained portable folder.
 			</li>
-			<li>
-				Built with QT, making the launcher very performant and light on
-				resources.
-			</li>
-			<li>A vast amount of settings to customize your experience.</li>
-			<li>Theming features to change the look and feel of the launcher.</li>
-			<li>And much more!</li>
 		</ul>
-	</ProseCard>
-	<ProseCard>
-		<h2>Team</h2>
-		<h3>Maintainers</h3>
-		<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 not-prose">
-			{developers.map(([username]) => <PersonCard username={username} />)}
-		</div>
-		<h3>Moderators</h3>
-		<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 not-prose">
-			{moderators.map(([username]) => <PersonCard username={username} />)}
-		</div>
-	</ProseCard>
-	<ProseCard>
-		<h2>Contributors</h2>
-		<div class="flex flex-wrap gap-2 not-prose">
-			{
-				contributors.map(([avatarUrl, profileUrl]) => {
-					const username = profileUrl.split("/").pop();
-					return (
-						<a
-							href={profileUrl}
-							target="_blank"
-							class="block hover:scale-110"
-							title={username}
-						>
-							<img
-								class="rounded-full w-12 h-12 border border-black/10 dark:border-white/10"
-								src={`${avatarUrl}&size=48`}
-								srcset={`${avatarUrl}&size=48 1x, ${avatarUrl}&size=96 2x`}
-								alt={`${username}'s GitHub avatar`}
-								loading="lazy"
-							/>
-						</a>
-					);
-				})
-			}
-		</div>
+
+		<h2>Platform Availability</h2>
 		<p>
-			Want to contribute? Check out our <a
-				href="https://github.com/PrismLauncher/PrismLauncher"
-				class="underline">GitHub repository</a
-			> to get started!
+			Arc Launcher <strong>v1.0.4</strong> is available now for
+			<strong>Windows (64-bit)</strong>.
+			<strong>Linux and macOS support are coming soon.</strong>
+		</p>
+
+		<h2>Open Source</h2>
+		<p>
+			Arc Launcher is licensed under GPL-3.0. Want to follow development,
+			report a bug, or contribute? Visit our{" "}
+			<a
+				href="https://github.com/ArcMinecraft/ArcLauncher"
+				target="_blank"
+				rel="noopener noreferrer"
+			>
+				GitHub repository
+			</a>
+			.
 		</p>
 	</ProseCard>
 </MainLayout>

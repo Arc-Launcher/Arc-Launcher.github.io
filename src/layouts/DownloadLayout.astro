@@ -4,124 +4,118 @@ import MainLayout from "./MainLayout.astro";
 import Card from "../components/ui/Card.astro";
 import ProseCard from "../components/ui/ProseCard.astro";
 import DownloadCard from "../components/ui/DownloadCard.astro";
+import Button from "../components/ui/Button.astro";
 import { Icon } from "astro-icon/components";
 import { DOWNLOADS, PLATFORMS } from "../data/downloads";
 
-import linuxLight from "../assets/screenshots/landing/linux_light.png";
-import linuxDark from "../assets/screenshots/landing/linux_dark.png";
-import macosLight from "../assets/screenshots/landing/macos_light.png";
-import macosDark from "../assets/screenshots/landing/macos_dark.png";
-import windowsLight from "../assets/screenshots/landing/windows_light.png";
-import windowsDark from "../assets/screenshots/landing/windows_dark.png";
+import mainScreenshot from "../assets/arc/screenshot-main.png";
 
 export interface Props {
 	frontmatter: {
 		title: string;
 		platform: string;
 		description?: string;
-		screenshotLight?: string;
-		screenshotDark?: string;
 		screenshotAlt?: string;
-		video?: string;
-		videoAlt?: string;
 	};
 }
 
 const {
-	frontmatter: { title, platform, description, screenshotAlt, video, videoAlt },
+	frontmatter: { title, platform, description, screenshotAlt },
 } = Astro.props;
 
-const images = {
-	linux: { light: linuxLight, dark: linuxDark },
-	macos: { light: macosLight, dark: macosDark },
-	windows: { light: windowsLight, dark: windowsDark },
-}[platform];
+const platformDownloads =
+	DOWNLOADS[platform as keyof typeof DOWNLOADS] || [];
 ---
 
 <MainLayout title={title} description={description}>
-	<Card>
+	<Card class="arc-fade-in">
 		<div
-			class="not-prose flex flex-wrap rounded-lg p-1 mb-6 bg-prism-accent-light dark:bg-prism-accent-dark"
+			class="not-prose flex flex-wrap gap-1.5 rounded-lg p-1.5 mb-6 bg-white/5 border border-white/10"
 		>
 			{
 				PLATFORMS.map((platformItem) => (
 					<a
 						href={platformItem.path}
 						class:list={[
-							"flex flex-col items-center justify-center gap-1",
-							"grow basis-0 px-2 py-2 text-center text-sm font-medium rounded-md",
-							platform === platformItem.key &&
-								"bg-prism-background-light dark:bg-prism-background-dark border border-black/10 dark:border-white/10",
+							"flex flex-col items-center justify-center gap-1 no-underline transition-colors duration-200",
+							"grow basis-0 px-3 py-2.5 text-center text-sm font-medium rounded-md",
+							platform === platformItem.key
+								? "bg-white/12 text-white border border-sky-400/40"
+								: "text-slate-300 hover:bg-white/8 hover:text-white",
 						]}
 					>
-						<Icon size="24" name={platformItem.icon} />
-						{platformItem.name}
+						<Icon size="22" name={platformItem.icon} />
+						<span>{platformItem.name}</span>
+						<span class="text-[11px] font-normal text-sky-300/90">
+							{platformItem.badge}
+						</span>
 					</a>
 				))
 			}
 		</div>
-		<h1 class="heading-1 mb-6">{title}</h1>
 
-		<div class="flex flex-col md:flex-row gap-6">
-			<div class="flex flex-col gap-6 md:w-1/2">
+		<h1 class="heading-1 mb-6 text-white">{title}</h1>
+
+		<div class="flex flex-col md:flex-row gap-6 items-start">
+			<div class="flex flex-col gap-5 md:w-1/2 w-full">
 				{
-					(DOWNLOADS[platform as keyof typeof DOWNLOADS] || []).map(
-						(section) => (
+					platformDownloads.length > 0 ? (
+						platformDownloads.map((section) => (
 							<DownloadCard
 								title={section.title}
 								downloads={section.downloads}
 							/>
-						),
+						))
+					) : (
+						<Card variant="foreground" class="flex flex-col gap-3">
+							<span class="inline-flex self-start items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-violet-500/20 text-violet-200 border border-violet-400/30">
+								Coming Soon
+							</span>
+							<h2 class="heading-3 text-white">
+								Linux &amp; macOS Support Coming Soon
+							</h2>
+							<p class="text-sm text-slate-300 leading-relaxed">
+								Arc Launcher v1.0.4 is currently available for Windows
+								(64-bit). Native Linux and macOS support are coming soon.
+							</p>
+							<div class="flex flex-wrap gap-2.5 pt-1">
+								<Button href="/download/windows" variant="primary" size="sm">
+									Download for Windows
+								</Button>
+								<Button
+									href="https://github.com/ArcMinecraft/ArcLauncher/releases"
+									variant="secondary"
+									size="sm"
+									icon="simple-icons:github"
+								>
+									GitHub Releases
+								</Button>
+							</div>
+						</Card>
 					)
 				}
 			</div>
 
-			{
-				(video || images) && (
-					<div class="flex md:w-1/2">
-						{video ? (
-							<iframe
-								class="w-full aspect-video rounded-lg"
-								src={video}
-								title={videoAlt || "Prism Launcher video"}
-								allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-								referrerpolicy="strict-origin-when-cross-origin"
-								allowfullscreen
-							/>
-						) : images ? (
-							<>
-								<Picture
-									src={images.light}
-									formats={["avif", "webp"]}
-									alt={
-										screenshotAlt || `Prism Launcher screenshot on ${platform}`
-									}
-									class="not-prose w-full"
-									pictureAttributes={{
-										class: "dark:hidden",
-									}}
-								/>
-								<Picture
-									src={images.dark}
-									formats={["avif", "webp"]}
-									alt={
-										screenshotAlt || `Prism Launcher screenshot on ${platform}`
-									}
-									class="not-prose w-full"
-									pictureAttributes={{
-										class: "hidden dark:block",
-									}}
-								/>
-							</>
-						) : null}
-					</div>
-				)
-			}
+			<div class="flex md:w-1/2 w-full">
+				<Picture
+					src={mainScreenshot}
+					formats={["avif", "webp"]}
+					alt={
+						screenshotAlt ||
+						"Arc Launcher screenshot showing the sidebar preview and grouped instances"
+					}
+					class="arc-screenshot not-prose w-full h-auto rounded-lg border border-white/15"
+				/>
+			</div>
 		</div>
 	</Card>
 
-	<!-- markdown content goes here -->
-	<ProseCard>
-		<slot />
-	</ProseCard>
+	{
+		Astro.slots.has("default") && (
+			<!-- markdown content goes here -->
+			<ProseCard class="arc-fade-in">
+				<slot />
+			</ProseCard>
+		)
+	}
 </MainLayout>

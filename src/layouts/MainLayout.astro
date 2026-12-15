@@ -10,29 +10,32 @@ interface Props {
 
 const {
 	title,
-	description = "An open-source Minecraft launcher focused on user freedom and free redistributability.",
+	description = "An open-source Minecraft launcher with built-in per-instance OS-level sandboxing, an improved interface, and zero clutter.",
 } = Astro.props;
 ---
 
-<html
-	lang="en"
-	class="lg:text-lg text-prism-text-light dark:text-prism-text-dark"
->
+<html lang="en" class="dark lg:text-lg text-slate-100">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="description" content={description} />
 		<title>
-			{title === "Prism Launcher" ? title : `${title} - Prism Launcher`}
+			{title === "Arc Launcher" ? title : `${title} - Arc Launcher`}
 		</title>
-		<link rel="icon" type="image/png" href="/img/favicon.png" />
+		<link rel="icon" type="image/png" href="/img/arc-logo.png" />
 		<link rel="sitemap" href="/sitemap-index.xml" />
 	</head>
 	<body
-		class="flex flex-col min-h-screen max-w-4xl min-[128rem]:max-w-6xl mx-auto gap-4 sm:pb-4 bg-center bg-cover bg-fixed bg-[rgb(239,239,239)] dark:bg-[rgb(9,10,12)] bg-[url('/img/background/prism-backgroundLight.svg')] dark:bg-[url('/img/background/prism-backgroundDark.svg')]"
+		class="relative flex flex-col min-h-screen max-w-5xl min-[128rem]:max-w-6xl mx-auto gap-4 sm:pb-6 bg-transparent text-slate-100 antialiased"
 	>
+		<!-- Space-themed animated background -->
+		<div class="space-scene" aria-hidden="true">
+			<div class="space-stars space-stars-sm"></div>
+			<div class="space-stars space-stars-md"></div>
+		</div>
+
 		<Header />
-		<main class="flex-1 flex flex-col gap-4">
+		<main class="flex-1 flex flex-col gap-5">
 			<slot />
 		</main>
 		<Footer />

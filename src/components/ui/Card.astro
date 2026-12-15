@@ -8,14 +8,14 @@ const { variant = "background", class: className = "" } = Astro.props;
 
 const cardVariants = {
 	background:
-		"bg-prism-background-light/90 dark:bg-prism-background-dark/90 md:rounded-lg backdrop-blur-md",
+		"bg-[#0b1022]/85 md:rounded-lg backdrop-blur-xl border border-white/10",
 	foreground:
-		"bg-prism-background-light dark:bg-prism-background-dark rounded-lg border border-black/10 dark:border-white/10",
+		"bg-[#121933]/90 rounded-lg border border-white/12 transition-colors duration-200 hover:border-white/25",
 } as const;
 
 const Element = variant === "foreground" ? "article" : "section";
 ---
 
-<Element class={`${cardVariants[variant]} px-4 py-6 sm:px-6 ${className}`}>
+<Element class={`${cardVariants[variant]} px-4 py-6 sm:px-7 ${className}`}>
 	<slot />
 </Element>

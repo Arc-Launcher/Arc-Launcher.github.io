@@ -3,7 +3,7 @@ import { Icon } from "astro-icon/components";
 
 interface Props {
 	href: string;
-	variant?: "primary" | "secondary" | "accent" | "outline";
+	variant?: "primary" | "secondary" | "nightly" | "accent" | "outline";
 	size?: "sm" | "md" | "lg";
 	icon?: string;
 	secondaryIcon?: string;
@@ -21,15 +21,16 @@ const {
 } = Astro.props;
 
 const buttonVariants = {
-	primary: "bg-prism-rainbow-red text-prism-text-dark",
-	secondary: "bg-prism-rainbow-blue text-prism-text-dark",
-	nightly: "bg-prism-rainbow-purple text-prism-text-dark",
-	accent: "bg-prism-accent-light dark:bg-prism-accent-dark",
-	outline: "border border-black/10 dark:border-white/10 bg-transparent",
+	primary: "bg-[#2997ff] text-white hover:bg-[#47a8ff]",
+	secondary:
+		"bg-[#1b2340] text-slate-100 border border-white/15 hover:bg-[#232d52]",
+	nightly: "bg-[#7c5cf6] text-white hover:bg-[#8b6ff8]",
+	accent: "bg-[#141a33] text-slate-100 border border-white/10",
+	outline: "border border-white/20 bg-transparent text-slate-100",
 } as const;
 
 const buttonSizes = {
-	sm: "px-3 py-1.5 text-sm",
+	sm: "px-3.5 py-1.5 text-sm",
 	md: "px-4 py-2 text-base",
 	lg: "px-6 py-3 text-lg",
 } as const;
@@ -40,11 +41,11 @@ const iconSize = size === "sm" ? "14" : size === "lg" ? "20" : "16";
 <a
 	href={href}
 	class:list={[
-		"inline-flex items-center justify-center font-medium rounded-sm no-underline",
+		"inline-flex items-center justify-center font-medium rounded-md no-underline transition-colors duration-200",
 		buttonVariants[variant],
 		buttonSizes[size],
 		(icon || secondaryIcon) && "gap-2",
-		"hover:brightness-110 focus:brightness-110 active:brightness-90",
+		"focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400/60",
 		className,
 	]}
 	{...rest}

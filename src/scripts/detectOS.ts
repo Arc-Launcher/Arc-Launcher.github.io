@@ -13,5 +13,5 @@ export const detectOS = (): "windows" | "macos" | "linux" => {
 };
 
 export const determineDownloadLink = () => {
-	return `/download/${detectOS()}`;
+	return "/download/windows";
 };

@@ -6,18 +6,18 @@ interface Props {
 const { class: className = "" } = Astro.props;
 ---
 
-<h1 class={`m-0 ${className}`}>
-	<a href="/" class="inline-block w-36">
-		<picture>
-			<source
-				media="(prefers-color-scheme: dark)"
-				srcset="/img/logo-textDark.svg"
-			/>
-			<img
-				src="/img/logo-textLight.svg"
-				alt="Prism Launcher"
-				class="w-full h-auto"
-			/>
-		</picture>
+<div class={`m-0 ${className}`}>
+	<a
+		href="/"
+		class="inline-flex items-center gap-2.5 font-bold text-lg tracking-tight text-white hover:opacity-90 transition-opacity no-underline"
+	>
+		<img
+			src="/img/arc-logo.png"
+			alt="Arc Launcher"
+			width="32"
+			height="32"
+			class="w-8 h-8 rounded-md"
+		/>
+		<span class="text-white">Arc</span>
 	</a>
-</h1>
+</div>
