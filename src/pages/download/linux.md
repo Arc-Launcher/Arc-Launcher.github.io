@@ -10,4 +10,4 @@ screenshotAlt: Arc Launcher workspace preview
 
 **Linux and macOS support for Arc Launcher are coming soon.**
 
-In the meantime, Arc Launcher **v1.0.4** is available for [Windows](/download/windows), and you can track upcoming releases on [GitHub](https://github.com/Arc-Launcher/ArcLauncher/releases).
+In the meantime, Arc Launcher **v1.0.5** is available for [Windows](/download/windows), and you can track upcoming releases on [GitHub](https://github.com/Arc-Launcher/ArcLauncher/releases).
