@@ -1,3 +1,5 @@
+import { withBase } from "../lib/paths";
+
 export const detectOS = (): "windows" | "macos" | "linux" => {
 	const { userAgent, platform } = navigator;
 	const ua = userAgent.toLowerCase();
@@ -13,5 +15,5 @@ export const detectOS = (): "windows" | "macos" | "linux" => {
 };
 
 export const determineDownloadLink = () => {
-	return "/download/windows";
+	return withBase("/download/windows");
 };

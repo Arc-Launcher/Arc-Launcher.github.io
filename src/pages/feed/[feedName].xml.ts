@@ -5,6 +5,7 @@ import rehypeRaw from "rehype-raw";
 import rehypeStringify from "rehype-stringify";
 import { getCollection } from "astro:content";
 import { Feed } from "feed";
+import { basePath } from "../../lib/paths";
 
 const DEFAULT_URL = new URL("https://prismlauncher.org");
 
@@ -24,15 +25,17 @@ export const GET: APIRoute = async ({
 		});
 	}
 
+	const baseUrl = new URL(basePath, site);
+
 	const feed = new Feed({
 		title: "Prism Launcher",
 		description:
 			"An Open Source Minecraft launcher with the ability to manage multiple instances, accounts and mods. Focused on user freedom and free redistributability.",
-		id: site.toString(),
+		id: baseUrl.toString(),
 		feed: url.toString(),
 		copyright: "AGPL-3.0",
 		language: "en",
-		image: `${site.toString()}/img/favicon.png`,
+		image: new URL("img/favicon.png", baseUrl).toString(),
 	});
 
 	const posts = await getCollection("news", ({ data }) => !data.draft).then(
@@ -42,12 +45,12 @@ export const GET: APIRoute = async ({
 
 	for (const post of posts) {
 		const slug = post.data.slug || post.slug;
-		const link = new URL(`/news/${slug}`, site).toString();
+		const link = new URL(`news/${slug}`, baseUrl).toString();
 
 		// TODO: use Astro's .render() in the future
 		const content = String(await processor.process(post.body))
-			.replace(/href="\/([^"]*)"/g, `href="${site}$1"`)
-			.replace(/src="\/([^"]*)"/g, `src="${site}$1"`)
+			.replace(/href="\/([^"]*)"/g, `href="${baseUrl}$1"`)
+			.replace(/src="\/([^"]*)"/g, `src="${baseUrl}$1"`)
 			.replace(/href="#([^"]+)"/g, `href="${link}/#$1"`);
 
 		feed.addItem({

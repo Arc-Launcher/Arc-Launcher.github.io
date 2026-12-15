@@ -4,6 +4,7 @@ import remarkRehype from "remark-rehype";
 import rehypeRaw from "rehype-raw";
 import rehypeStringify from "rehype-stringify";
 import { getCollection } from "astro:content";
+import { basePath } from "../../lib/paths";
 
 const DEFAULT_URL = new URL("https://prismlauncher.org");
 
@@ -13,7 +14,8 @@ const processor = remark()
 	.use(rehypeStringify);
 
 export const GET: APIRoute = async ({ site = DEFAULT_URL }) => {
-	const feedLink = new URL("/feed/appcast.xml", site).toString();
+	const baseUrl = new URL(basePath, site);
+	const feedLink = new URL("feed/appcast.xml", baseUrl).toString();
 	const posts = (await getCollection("news", ({ data }) => !data.draft))
 		.filter(({ data }) => data.release_version && data.macos_signature)
 		.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -27,15 +29,15 @@ export const GET: APIRoute = async ({ site = DEFAULT_URL }) => {
 				macos_signature,
 			} = data;
 
-			const link = new URL(`/news/${data.slug || slug}`, site).toString();
+			const link = new URL(`news/${data.slug || slug}`, baseUrl).toString();
 			const minMac = minimum_macos_version
 				? `\n    <sparkle:minimumSystemVersion>${minimum_macos_version}</sparkle:minimumSystemVersion>`
 				: "";
 
 			// TODO: use Astro's .render() in the future
 			const content = String(await processor.process(body))
-				.replace(/href="\/([^"]*)"/g, `href="${site}$1"`)
-				.replace(/src="\/([^"]*)"/g, `src="${site}$1"`)
+				.replace(/href="\/([^"]*)"/g, `href="${baseUrl}$1"`)
+				.replace(/src="\/([^"]*)"/g, `src="${baseUrl}$1"`)
 				.replace(/href="#([^"]+)"/g, `href="${link}/#$1"`);
 
 			return `  <item>

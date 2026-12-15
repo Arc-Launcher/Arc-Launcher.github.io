@@ -1,17 +1,113 @@
 // @ts-check
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
 import sitemap from "@astrojs/sitemap";
 import mdx from "@astrojs/mdx";
-import cloudflare from "@astrojs/cloudflare";
 
 import starlight from "@astrojs/starlight";
 
+const base = process.env.BASE_PATH || "/";
+
+/**
+ * Astro only prefixes URLs it generates itself. Prefix hardcoded root-relative
+ * href/src values (including those coming from Markdown/MDX content and
+ * Starlight pages) so the site works when deployed under a base path.
+ */
+function rewriteBasePaths(prefix) {
+	const normalized = prefix.replace(/\/+$/, "");
+
+	const rewriteUrl = (value) => {
+		if (!value.startsWith("/") || value.startsWith("//")) {
+			return value;
+		}
+		if (value === normalized || value.startsWith(`${normalized}/`)) {
+			return value;
+		}
+		return `${normalized}${value}`;
+	};
+
+	const rewriteSrcset = (value) =>
+		value
+			.split(",")
+			.map((candidate) => {
+				const match = candidate.match(/^(\s*)(\S+)([\s\S]*)$/);
+				if (!match) {
+					return candidate;
+				}
+				return `${match[1]}${rewriteUrl(match[2])}${match[3]}`;
+			})
+			.join(",");
+
+	const rewriteHtml = (html) =>
+		html
+			.replace(
+				/\b(href|src|poster|action)=(["'])(\/(?!\/)[^"']*)\2/g,
+				(match, attr, quote, url) => {
+					const next = rewriteUrl(url);
+					return next === url
+						? match
+						: `${attr}=${quote}${next}${quote}`;
+				},
+			)
+			.replace(
+				/\b(srcset|imagesrcset)=(["'])([^"']*)\2/g,
+				(match, attr, quote, value) => {
+					const next = rewriteSrcset(value);
+					return next === value
+						? match
+						: `${attr}=${quote}${next}${quote}`;
+				},
+			);
+
+	return {
+		name: "arc-rewrite-base-paths",
+		hooks: {
+			"astro:build:done": async ({ dir, logger }) => {
+				if (!normalized) {
+					return;
+				}
+				const root = fileURLToPath(dir);
+				let count = 0;
+
+				const walk = async (current) => {
+					const entries = await fs.readdir(current, {
+						withFileTypes: true,
+					});
+					for (const entry of entries) {
+						const fullPath = path.join(current, entry.name);
+						if (entry.isDirectory()) {
+							await walk(fullPath);
+							continue;
+						}
+						if (!entry.name.endsWith(".html")) {
+							continue;
+						}
+						const html = await fs.readFile(fullPath, "utf8");
+						const rewritten = rewriteHtml(html);
+						if (rewritten !== html) {
+							await fs.writeFile(fullPath, rewritten);
+							count++;
+						}
+					}
+				};
+
+				await walk(root);
+				logger.info(
+					`Prefixed root-relative URLs in ${count} HTML file(s) with ${normalized}`,
+				);
+			},
+		},
+	};
+}
+
 export default defineConfig({
-	site: process.env.DEPLOY_URL || "https://github.com/Arc-Launcher/ArcLauncher",
+	site: process.env.SITE || "https://arc-launcher.github.io",
+	base,
 	output: "static",
-	adapter: cloudflare(),
 
 	vite: {
 		plugins: [tailwindcss()],
@@ -22,6 +118,7 @@ export default defineConfig({
 	},
 
 	integrations: [
+		rewriteBasePaths(base),
 		starlight({
 			title: "Arc Launcher",
 

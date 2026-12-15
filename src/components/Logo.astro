@@ -1,4 +1,6 @@
 ---
+import { withBase } from "../lib/paths";
+
 interface Props {
 	class?: string;
 }
@@ -8,11 +10,11 @@ const { class: className = "" } = Astro.props;
 
 <div class={`m-0 ${className}`}>
 	<a
-		href="/"
+		href={withBase("/")}
 		class="inline-flex items-center gap-2.5 font-bold text-lg tracking-tight text-white hover:opacity-90 transition-opacity no-underline"
 	>
 		<img
-			src="/img/arc-logo.png"
+			src={withBase("/img/arc-logo.png")}
 			alt="Arc Launcher"
 			width="32"
 			height="32"

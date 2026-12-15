@@ -7,6 +7,7 @@ import DownloadCard from "../components/ui/DownloadCard.astro";
 import Button from "../components/ui/Button.astro";
 import { Icon } from "astro-icon/components";
 import { DOWNLOADS, PLATFORMS } from "../data/downloads";
+import { withBase } from "../lib/paths";
 
 import mainScreenshot from "../assets/arc/screenshot-main.png";
 
@@ -79,7 +80,7 @@ const platformDownloads =
 								(64-bit). Native Linux and macOS support are coming soon.
 							</p>
 							<div class="flex flex-wrap gap-2.5 pt-1">
-								<Button href="/download/windows" variant="primary" size="sm">
+								<Button href={withBase("/download/windows")} variant="primary" size="sm">
 									Download for Windows
 								</Button>
 								<Button

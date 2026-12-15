@@ -2,6 +2,7 @@
 import Logo from "./Logo.astro";
 import Button from "./ui/Button.astro";
 import DownloadButton from "./ui/DownloadButton.astro";
+import { withBase } from "../lib/paths";
 ---
 
 <header
@@ -16,7 +17,7 @@ import DownloadButton from "./ui/DownloadButton.astro";
 				<li>
 					<a
 						class="hover:text-white transition-colors"
-						href="/#features"
+						href={withBase("/#features")}
 					>
 						Features
 					</a>
@@ -24,15 +25,15 @@ import DownloadButton from "./ui/DownloadButton.astro";
 				<li>
 					<a
 						class="hover:text-white transition-colors"
-						href="/#sandboxing"
+						href={withBase("/#sandboxing")}
 					>
 						Sandboxing
 					</a>
 				</li>
 				<li>
 					<a
-						class={`hover:text-white transition-colors ${Astro.url.pathname.startsWith("/about") ? "font-bold text-white" : ""}`}
-						href="/about"
+						class={`hover:text-white transition-colors ${Astro.url.pathname.startsWith(withBase("/about")) ? "font-bold text-white" : ""}`}
+						href={withBase("/about")}
 					>
 						About
 					</a>
@@ -40,7 +41,7 @@ import DownloadButton from "./ui/DownloadButton.astro";
 				<li>
 					<a
 						class="hover:text-white transition-colors"
-						href="/#get-involved"
+						href={withBase("/#get-involved")}
 					>
 						Community
 					</a>

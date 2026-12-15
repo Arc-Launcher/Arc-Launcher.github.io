@@ -1,23 +1,25 @@
+import { withBase } from "../lib/paths";
+
 const VERSION = "v1.0.4";
 
 export const PLATFORMS = [
 	{
 		name: "Windows",
-		path: "/download/windows",
+		path: withBase("/download/windows"),
 		key: "windows",
 		icon: "simple-icons:windows",
 		badge: "Available",
 	},
 	{
 		name: "macOS",
-		path: "/download/macos",
+		path: withBase("/download/macos"),
 		key: "macos",
 		icon: "simple-icons:apple",
 		badge: "Coming Soon",
 	},
 	{
 		name: "Linux",
-		path: "/download/linux",
+		path: withBase("/download/linux"),
 		key: "linux",
 		icon: "simple-icons:linux",
 		badge: "Coming Soon",
